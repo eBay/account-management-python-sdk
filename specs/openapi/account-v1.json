@@ -4696,8 +4696,9 @@
                         "type": "integer",
                         "description": "<i>This field is for future use.</i>",
                         "format": "int32"
-                    },
-                "description": "The response payload for requests that return a list of custom policies."}
+                    }
+                },
+                "description": "The response payload for requests that return a list of custom policies."
             },
             "CustomPolicyTypeEnum": {
                 "type": "object",
