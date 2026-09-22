@@ -1,0 +1,127 @@
+# Copyright 2026 eBay Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+from __future__ import annotations
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
+from typing import Any, Optional, TYPE_CHECKING, Union
+
+if TYPE_CHECKING:
+    from .category_type import CategoryType
+    from .marketplace_id_enum import MarketplaceIdEnum
+    from .region_set import RegionSet
+    from .shipping_option import ShippingOption
+    from .time_duration import TimeDuration
+
+@dataclass
+class FulfillmentPolicy(AdditionalDataHolder, Parsable):
+    """
+    This type is used by the <b>fulfillmentPolicy</b> response container, a container which defines a seller's fulfillment policy for a specific marketplace.
+    """
+    # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    additional_data: dict[str, Any] = field(default_factory=dict)
+
+    # This container indicates whether the fulfillment policy applies to motor vehicle listings, or if it applies to non-motor vehicle listings.
+    category_types: Optional[list[CategoryType]] = None
+    # A seller-defined description of the fulfillment policy. This description is only for the seller's use, and is not exposed on any eBay pages. This field is returned if set for the policy. <br><br><b>Max length</b>: 250
+    description: Optional[str] = None
+    # If returned as <code>true</code>, the seller offers freight shipping. Freight shipping can be used for large items over 150 lbs.
+    freight_shipping: Optional[bool] = None
+    # A unique eBay-assigned ID for the fulfillment policy. This ID is generated when the policy is created.
+    fulfillment_policy_id: Optional[str] = None
+    # <span class="tablenote"><b>Note</b>: This field is only applicable for the eBay United Kingdom marketplace (<code>EBAY_GB</code>).</span><br>If returned as <code>true</code>, eBay's Global Shipping Program will be used by the seller to ship items to international locations.<br><br>eBay International Shipping is an account level setting; no field needs to be set in a Fulfillment business policy to enable eBay International Shipping. If a US seller's account is opted in to eBay International Shipping, this shipping option will be enabled automatically for all listings where international shipping is available. A US seller who is opted in to eBay International Shipping can also specify individual international shipping service options for a Fulfillment business policy.
+    global_shipping: Optional[bool] = None
+    # A type used to specify a period of time using a specified time-measurement unit. Payment, return, and fulfillment business policies all use this type to specify time windows.<br><br>Whenever a container that uses this type is used in a request, both of these fields are required. Similarly, whenever a container that uses this type is returned in a response, both of these fields are always returned.
+    handling_time: Optional[TimeDuration] = None
+    # If returned as <code>true</code>, local pickup is available for this policy.
+    local_pickup: Optional[bool] = None
+    # This enumerated type contains a list of the standard codes that represent each of the eBay marketplaces. | - **EBAY_AT**: eBay Austria (ebay.at) - **EBAY_AU**: eBay Australia (ebay.com/au) - **EBAY_BE**: eBay Belgium (ebay.com/sch/Belgium) - **EBAY_CA**: eBay Canada (English) (ebay.ca) - **EBAY_CH**: eBay Switzerland (ebay.ch) - **EBAY_CN**: eBay China (ebay.com/sch/China) - **EBAY_CZ**: eBay Czech Republic (ebay.com/sch/Czech-Republic) - **EBAY_DE**: eBay Germany (ebay.de) - **EBAY_DK**: eBay Denmark (ebay.com/sch/Denmark) - **EBAY_ES**: eBay Spain (ebay.es) - **EBAY_FI**: eBay Finland (ebay.com/sch/Finland) - **EBAY_FR**: eBay France (ebay.fr) - **EBAY_GB**: eBay UK (ebay.co.uk) - **EBAY_GR**: eBay Greece (ebay.com/sch/Greece) - **EBAY_HK**: eBay Hong Kong (ebay.com.hk) - **EBAY_HU**: eBay Hungary (ebay.com/sch/Hungary) - **EBAY_ID**: eBay Indonesia (id.ebay.com) - **EBAY_IE**: eBay Ireland (ebay.ie) - **EBAY_IL**: eBay Israel (ebay.com/sch/Israel) - **EBAY_IN**: eBay India (ebay.in)<br><span class="tablenote"><strong>Note:</strong> eBay India is no longer a functioning eBay marketplace.</span> - **EBAY_IT**: eBay Italy (ebay.it) - **EBAY_JP**: eBay Japan (ebay.co.jp) - **EBAY_MY**: eBay Malaysia (ebay.com/my) - **EBAY_NL**: eBay Netherlands (ebay.nl) - **EBAY_NO**: eBay Norway (ebay.com/sch/Norway) - **EBAY_NZ**: eBay New Zealand (ebay.com/sch/New-Zealand) - **EBAY_PE**: eBay Peru (ebay.com/sch/Peru) - **EBAY_PH**: eBay Philippines (ebay.ph) - **EBAY_PL**: eBay Poland (ebay.pl) - **EBAY_PR**: eBay Puerto Rico (ebay.com/sch/Puerto-Rico) - **EBAY_PT**: eBay Portugal (ebay.com/sch/Portugal) - **EBAY_RU**: eBay Russia (ebay.com/sch/Russia) - **EBAY_SE**: eBay Sweden (ebay.com/sch/Sweden) - **EBAY_SG**: eBay Singapore (ebay.com/sg) - **EBAY_TH**: eBay Thailand (export.ebay.co.th) - **EBAY_TW**: eBay Taiwan (ebay.com/tw) - **EBAY_US**: eBay US (ebay.com) - **EBAY_VN**: eBay Vietnam (ebay.vn) - **EBAY_ZA**: eBay South Africa (ebay.com/sch/South-Africa) - **EBAY_HALF_US**: This enumeration value is no longer applicable as the Half.com site no longer exists. - **EBAY_MOTORS_US**: eBay Motors US (ebay.com/motors)
+    marketplace_id: Optional[MarketplaceIdEnum] = None
+    # A seller-defined name for this fulfillment policy. Names must be unique for policies assigned to the same marketplace. <br><br><b>Max length</b>: 64
+    name: Optional[str] = None
+    # If returned as <code>true</code>, the seller offers the "Click and Collect" option. <br><br>Currently, "Click and Collect" is available only to large retail merchants the eBay AU, UK, DE, FR, and IT marketplaces.
+    pickup_drop_off: Optional[bool] = None
+    # This type consists of the <b>regionIncluded</b> and <b>regionExcluded</b> arrays, which indicate the areas to where the seller does and doesn't ship.
+    ship_to_locations: Optional[RegionSet] = None
+    # This array is used to provide detailed information on the domestic and international shipping options available for the policy. A separate <b>ShippingOption</b> object covers domestic shipping service options and international shipping service options (if the seller ships to international locations). <br><br>The <b>optionType</b> field indicates whether the <b>ShippingOption</b> object applies to domestic or international shipping, and the <b>costType</b> field indicates whether flat-rate shipping or calculated shipping will be used. <p>A separate <b>ShippingServices</b> object is used to specify cost and other details for every available domestic and international shipping service option. </p>
+    shipping_options: Optional[list[ShippingOption]] = None
+    
+    @staticmethod
+    def create_from_discriminator_value(parse_node: ParseNode) -> FulfillmentPolicy:
+        """
+        Creates a new instance of the appropriate class based on discriminator value
+        param parse_node: The parse node to use to read the discriminator value and create the object
+        Returns: FulfillmentPolicy
+        """
+        if parse_node is None:
+            raise TypeError("parse_node cannot be null.")
+        return FulfillmentPolicy()
+    
+    def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
+        """
+        The deserialization information for the current model
+        Returns: dict[str, Callable[[ParseNode], None]]
+        """
+        from .category_type import CategoryType
+        from .marketplace_id_enum import MarketplaceIdEnum
+        from .region_set import RegionSet
+        from .shipping_option import ShippingOption
+        from .time_duration import TimeDuration
+
+        from .category_type import CategoryType
+        from .marketplace_id_enum import MarketplaceIdEnum
+        from .region_set import RegionSet
+        from .shipping_option import ShippingOption
+        from .time_duration import TimeDuration
+
+        fields: dict[str, Callable[[Any], None]] = {
+            "categoryTypes": lambda n : setattr(self, 'category_types', n.get_collection_of_object_values(CategoryType)),
+            "description": lambda n : setattr(self, 'description', n.get_str_value()),
+            "freightShipping": lambda n : setattr(self, 'freight_shipping', n.get_bool_value()),
+            "fulfillmentPolicyId": lambda n : setattr(self, 'fulfillment_policy_id', n.get_str_value()),
+            "globalShipping": lambda n : setattr(self, 'global_shipping', n.get_bool_value()),
+            "handlingTime": lambda n : setattr(self, 'handling_time', n.get_object_value(TimeDuration)),
+            "localPickup": lambda n : setattr(self, 'local_pickup', n.get_bool_value()),
+            "marketplaceId": lambda n : setattr(self, 'marketplace_id', n.get_enum_value(MarketplaceIdEnum)),
+            "name": lambda n : setattr(self, 'name', n.get_str_value()),
+            "pickupDropOff": lambda n : setattr(self, 'pickup_drop_off', n.get_bool_value()),
+            "shipToLocations": lambda n : setattr(self, 'ship_to_locations', n.get_object_value(RegionSet)),
+            "shippingOptions": lambda n : setattr(self, 'shipping_options', n.get_collection_of_object_values(ShippingOption)),
+        }
+        return fields
+    
+    def serialize(self,writer: SerializationWriter) -> None:
+        """
+        Serializes information the current object
+        param writer: Serialization writer to use to serialize this model
+        Returns: None
+        """
+        if writer is None:
+            raise TypeError("writer cannot be null.")
+        writer.write_collection_of_object_values("categoryTypes", self.category_types)
+        writer.write_str_value("description", self.description)
+        writer.write_bool_value("freightShipping", self.freight_shipping)
+        writer.write_str_value("fulfillmentPolicyId", self.fulfillment_policy_id)
+        writer.write_bool_value("globalShipping", self.global_shipping)
+        writer.write_object_value("handlingTime", self.handling_time)
+        writer.write_bool_value("localPickup", self.local_pickup)
+        writer.write_enum_value("marketplaceId", self.marketplace_id)
+        writer.write_str_value("name", self.name)
+        writer.write_bool_value("pickupDropOff", self.pickup_drop_off)
+        writer.write_object_value("shipToLocations", self.ship_to_locations)
+        writer.write_collection_of_object_values("shippingOptions", self.shipping_options)
+        writer.write_additional_data_value(self.additional_data)
+    
+
