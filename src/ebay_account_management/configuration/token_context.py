@@ -22,6 +22,8 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Generator
 
+from ..exceptions.account_management_exception import AccountManagementException
+
 
 class TokenContext:
     CURRENT: ContextVar[str | None] = ContextVar("ebay_account_management_access_token", default=None)
@@ -38,3 +40,19 @@ class TokenContext:
     @staticmethod
     def get() -> str | None:
         return TokenContext.CURRENT.get()
+
+
+def resolve_access_token(explicit: str | None, fallback: str | None) -> str:
+    """Resolve a bearer token without treating an explicit empty string as missing.
+
+    An empty token is rejected. It does not fall through to another token source.
+    """
+    token = explicit if explicit is not None else TokenContext.get()
+    if token is None:
+        token = fallback
+    if not token:
+        raise AccountManagementException(
+            "No access token. Pass access_token or set "
+            "AccountManagementConfiguration.access_token."
+        )
+    return token
