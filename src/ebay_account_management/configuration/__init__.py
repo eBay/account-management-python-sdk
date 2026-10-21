@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
-from .account_management_configuration import AccountManagementConfiguration
+from .account_management_configuration import (
+    DEFAULT_ALLOWED_HOSTS,
+    AccountManagementConfiguration,
+)
 from .kiota_auth_provider import KiotaAuthProvider
 from .request_options import RequestOptions
 from .token_context import TokenContext
 
 __all__ = [
-    "AccountManagementConfiguration",
+    "DEFAULT_ALLOWED_HOSTS",
     "KiotaAuthProvider",
+    "AccountManagementConfiguration",
     "RequestOptions",
     "TokenContext",
 ]
