@@ -20,6 +20,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class ErrorParameter(AdditionalDataHolder, Parsable):
+    """
+    A complex type that indicates a parameter that caused an error and the value of the parameter which caused the error.
+    """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 

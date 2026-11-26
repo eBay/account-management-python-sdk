@@ -92,7 +92,7 @@ class WithPayment_policy_ItemRequestBuilder(BaseRequestBuilder):
     async def put(self,body: PaymentPolicyRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SetPaymentPolicyResponse]:
         """
         This method updates an existing payment policy. Specify the policy you want to update using the <b>payment_policy_id</b> path parameter. Supply a complete policy payload with the updates you want to make; this call overwrites the existing policy with the new details specified in the payload.
-        param body: This root container defines a seller's payment business policy for a specific marketplace and category group. This type is used when creating or updating a payment business policy.
+        param body: Payment policy request
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SetPaymentPolicyResponse]
         """
@@ -139,7 +139,7 @@ class WithPayment_policy_ItemRequestBuilder(BaseRequestBuilder):
     def to_put_request_information(self,body: PaymentPolicyRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         This method updates an existing payment policy. Specify the policy you want to update using the <b>payment_policy_id</b> path parameter. Supply a complete policy payload with the updates you want to make; this call overwrites the existing policy with the new details specified in the payload.
-        param body: This root container defines a seller's payment business policy for a specific marketplace and category group. This type is used when creating or updating a payment business policy.
+        param body: Payment policy request
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

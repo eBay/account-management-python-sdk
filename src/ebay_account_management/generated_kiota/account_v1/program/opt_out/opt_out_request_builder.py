@@ -48,7 +48,7 @@ class Opt_outRequestBuilder(BaseRequestBuilder):
     async def post(self,body: Program, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[Opt_outPostResponse]:
         """
         This method opts the seller out of a seller program in which they are currently opted in to. A seller can retrieve a list of the seller programs they are opted-in to using the <b>getOptedInPrograms</b> method.
-        param body: The seller program to opt in to when part of an <b>optInToProgram</b> request, or out of when part of an  <b>optOutOfProgram</b> request.
+        param body: Program being opted-out of.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[Opt_outPostResponse]
         """
@@ -74,7 +74,7 @@ class Opt_outRequestBuilder(BaseRequestBuilder):
     def to_post_request_information(self,body: Program, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         This method opts the seller out of a seller program in which they are currently opted in to. A seller can retrieve a list of the seller programs they are opted-in to using the <b>getOptedInPrograms</b> method.
-        param body: The seller program to opt in to when part of an <b>optInToProgram</b> request, or out of when part of an  <b>optOutOfProgram</b> request.
+        param body: Program being opted-out of.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

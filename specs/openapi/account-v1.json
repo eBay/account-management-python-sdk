@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.0",
+  "openapi": "3.1.0",
   "info": {
     "title": "Account v1 API",
     "description": "The <b>Account API</b> gives sellers the ability to configure their eBay seller accounts, including the seller's policies (eBay business policies and seller-defined custom policies), opt in and out of eBay seller programs, configure sales tax tables, and get account information.  <br><br>For details on the availability of the methods in this API, see <a href=\"/develop/api/sell/account_api_v1\">Account API requirements and restrictions</a>.",
@@ -4003,16 +4003,20 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "style": "form",
+            "explode": true
           },
           {
             "name": "X-EBAY-C-MARKETPLACE-ID",
             "in": "header",
-            "description": "The unique identifier of the eBay marketplace for which the seller eligibility status shall be checked. This header is required or the call will fail.<br><br>See the <a href=\"https://edp.qa.ebay.com/develop/guides-v2/using-ebay-restful-apis#marketpl\" target=\"_blank \">MarketplaceIdEnum</a> type for the supported marketplace ID values.",
+            "description": "The unique identifier of the eBay marketplace for which the seller eligibility status shall be checked. This header is required or the call will fail.<br><br>See the <a href=\"/develop/guides-v2/using-ebay-restful-apis#marketpl\" target=\"_blank \">MarketplaceIdEnum</a> type for the supported marketplace ID values.",
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "style": "simple",
+            "explode": false
           }
         ],
         "responses": {
@@ -4037,6 +4041,11 @@
             },
             "x-response-codes": {
               "errors": {
+                "1002": {
+                  "domain": "OAUTH",
+                  "category": "REQUEST",
+                  "description": "Access token is missing in the Authorization HTTP request header."
+                },
                 "50114": {
                   "domain": "API_ACCOUNT",
                   "category": "REQUEST",
@@ -4051,6 +4060,63 @@
                   "domain": "API_ACCOUNT",
                   "category": "REQUEST",
                   "description": "Invalid marketplaceId in HTTP request header 'X-EBAY-C-MARKETPLACE-ID' {marketplaceId}."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "x-response-codes": {
+              "errors": {
+                "1001": {
+                  "domain": "OAUTH",
+                  "category": "REQUEST",
+                  "description": "Invalid access token. Check the value of the Authorization HTTP request header."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "x-response-codes": {
+              "errors": {
+                "1100": {
+                  "domain": "ACCESS",
+                  "category": "REQUEST",
+                  "description": "Insufficient permissions to fulfill the request."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "x-response-codes": {
+              "errors": {
+                "2002": {
+                  "domain": "OAUTH",
+                  "category": "REQUEST",
+                  "description": "The request limit has been reached for the resource."
                 }
               }
             }
@@ -4086,6 +4152,11 @@
               "https://api.ebay.com/oauth/api_scope/sell.account",
               "https://api.ebay.com/oauth/api_scope/sell.account.readonly"
             ]
+          },
+          {
+            "api_auth": [
+              "https://api.ebay.com/oauth/api_scope/sell.account.readonly"
+            ]
           }
         ]
       }
@@ -4094,7 +4165,7 @@
   "components": {
     "schemas": {
       "AdvertisingProgramEnum": {
-        "type": "object",
+        "type": "string",
         "description": "An enumerated type that defines the eBay advertising program for which a seller may be eligible. | - **PROMOTED_LISTINGS_STANDARD**: This value indicates that the eBay advertising program is Promoted Listings general campaign strategy (formerly Promoted Listings Standard (PLS)). - **PROMOTED_LISTINGS_ADVANCED**: This value indicates that the eBay advertising program is Promoted listings priority campaign strategy (formerly Promoted Listings Advanced (PLA)). - **OFFSITE_ADS**: This value indicates that the eBay advertising program is Promoted Listings Promoted Offsite (formerly Offsite Ads).",
         "enum": [
           "PROMOTED_LISTINGS_STANDARD",
@@ -4767,7 +4838,8 @@
         "properties": {
           "category": {
             "type": "string",
-            "description": "Identifies the type of error."
+            "description": "Identifies the category of error.",
+            "$ref": "#/components/schemas/ErrorCategoryEnum"
           },
           "domain": {
             "type": "string",
@@ -4877,7 +4949,8 @@
             "type": "string",
             "description": "The value of the object."
           }
-        }
+        },
+        "description": "A complex type that indicates a parameter that caused an error and the value of the parameter which caused the error."
       },
       "ErrorParameterV3": {
         "type": "object",
@@ -5927,7 +6000,7 @@
         "description": "This type is used by the root response of the <b>getSalesTaxes</b> method."
       },
       "SellerEligibilityEnum": {
-        "type": "object",
+        "type": "string",
         "description": "This enumerated type defines the seller eligibility status for a specified eBay advertising program. | - **ELIGIBLE**: This value indicates that the seller is eligible for the specified eBay advertising program. - **INELIGIBLE**: This value indicates that the seller is ineligible for the specified eBay advertising program.",
         "enum": [
           "ELIGIBLE",
@@ -5973,8 +6046,8 @@
         "description": "A type that is used to provide the seller's eligibility status for an eBay advertising program."
       },
       "SellerIneligibleReasonEnum": {
-        "type": "object",
-        "description": "This enumerated type defines the reason why a seller is ineligible for an eBay advertising program. | - **NOT_ENOUGH_ACTIVITY**: This value indicates that the seller is ineligible for the eBay advertising program due to lack of activity.<br><br>New accounts take a few weeks to become eligible for eBay Promoted Listings. If the seller account is in good standing (Above Standard or Top Rated), the account should become eligible within a few weeks. - **NOT_IN_GOOD_STANDING**: This value indicates that the seller is ineligible for the eBay advertising program because their account is not currently in good standing.<br><br>Below Standard sellers cannot use eBay advertising programs to create new campaigns or edit their existing campaigns. Existing campaigns will be paused by the system. - **RESTRICTED**: This value indicates that the seller is currently restricted from using the corresponding eBay advertising program.",
+        "type": "string",
+        "description": "This enumerated type defines the reason why a seller is ineligible for an eBay advertising program. | - **NOT_ENOUGH_ACTIVITY**: This value indicates that the seller is ineligible for the eBay advertising program due to lack of activity. New accounts take a few weeks to become eligible for eBay Promoted Listings. If the seller account is in good standing (Above Standard or Top Rated), the account should become eligible within a few weeks. - **NOT_IN_GOOD_STANDING**: This value indicates that the seller is ineligible for the eBay advertising program because their account is not currently in good standing. Below Standard sellers cannot use eBay advertising programs to create new campaigns or edit their existing campaigns. Existing campaigns will be paused by the system. - **RESTRICTED**: This value indicates that the seller is currently restricted from using the corresponding eBay advertising program.",
         "enum": [
           "NOT_ENOUGH_ACTIVITY",
           "NOT_IN_GOOD_STANDING",
@@ -6486,6 +6559,14 @@
           }
         },
         "description": "This type is used to return the list of new and updated sales-tax table entries."
+      },
+      "ErrorCategoryEnum": {
+        "type": "string",
+        "description": "Identifies the category of an error or warning. | - **REQUEST**: Indicates the error was caused by a problem with the request itself (e.g. a missing or invalid parameter).\n- **APPLICATION**: Indicates the error was caused by an internal eBay system or process issue.",
+        "enum": [
+          "REQUEST",
+          "APPLICATION"
+        ]
       }
     },
     "securitySchemes": {

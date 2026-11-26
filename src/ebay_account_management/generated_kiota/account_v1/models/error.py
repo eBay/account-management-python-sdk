@@ -20,6 +20,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .error_category_enum import ErrorCategoryEnum
     from .error_parameter import ErrorParameter
 
 @dataclass
@@ -30,8 +31,8 @@ class Error(APIError, AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Identifies the type of error.
-    category: Optional[str] = None
+    # Identifies the category of error.
+    category: Optional[ErrorCategoryEnum] = None
     # Name for the primary system where the error occurred. This is relevant for application errors.
     domain: Optional[str] = None
     # A unique number to identify the error.
@@ -65,12 +66,14 @@ class Error(APIError, AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .error_category_enum import ErrorCategoryEnum
         from .error_parameter import ErrorParameter
 
+        from .error_category_enum import ErrorCategoryEnum
         from .error_parameter import ErrorParameter
 
         fields: dict[str, Callable[[Any], None]] = {
-            "category": lambda n : setattr(self, 'category', n.get_str_value()),
+            "category": lambda n : setattr(self, 'category', n.get_enum_value(ErrorCategoryEnum)),
             "domain": lambda n : setattr(self, 'domain', n.get_str_value()),
             "errorId": lambda n : setattr(self, 'error_id', n.get_int_value()),
             "inputRefIds": lambda n : setattr(self, 'input_ref_ids', n.get_collection_of_primitive_values(str)),
@@ -90,7 +93,7 @@ class Error(APIError, AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_str_value("category", self.category)
+        writer.write_enum_value("category", self.category)
         writer.write_str_value("domain", self.domain)
         writer.write_int_value("errorId", self.error_id)
         writer.write_collection_of_primitive_values("inputRefIds", self.input_ref_ids)

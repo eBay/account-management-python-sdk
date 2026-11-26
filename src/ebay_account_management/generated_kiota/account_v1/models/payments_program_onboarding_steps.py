@@ -31,7 +31,7 @@ class PaymentsProgramOnboardingSteps(AdditionalDataHolder, Parsable):
 
     # The name of the step in the steps array. Over time, these names are subject to change as processes change. The output sample contains example step names. Review an actual call response for updated step names. 
     name: Optional[str] = None
-    # This enumeration value indicates the status of the present onboarding step. | - **NOT_STARTED**: This enumeration value indicates that the present step has not started. - **IN_PROGRESS**: This enumeration value indicates that the present step has started but has not completed. - **COMPLETED**: This enumeration value indicates that the present step has completed.
+    # This enumeration value indicates the status of the associated step. <p> <span class="tablenote"><strong>Note:</strong> Only one step can be <code>IN_PROGRESS</code> at a time.</span></p>
     status: Optional[PaymentsProgramOnboardingStepStatus] = None
     # This URL provides access to the <code>IN_PROGRESS</code> step.
     web_url: Optional[str] = None

@@ -92,7 +92,7 @@ class WithReturn_policy_ItemRequestBuilder(BaseRequestBuilder):
     async def put(self,body: ReturnPolicyRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SetReturnPolicyResponse]:
         """
         This method updates an existing return policy. Specify the policy you want to update using the <b>return_policy_id</b> path parameter. Supply a complete policy payload with the updates you want to make; this call overwrites the existing policy with the new details specified in the payload.
-        param body: This root container defines a seller's return business policy for a specific marketplace and category group. This type is used when creating or updating a return business policy.
+        param body: Container for a return policy request.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[SetReturnPolicyResponse]
         """
@@ -139,7 +139,7 @@ class WithReturn_policy_ItemRequestBuilder(BaseRequestBuilder):
     def to_put_request_information(self,body: ReturnPolicyRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         This method updates an existing return policy. Specify the policy you want to update using the <b>return_policy_id</b> path parameter. Supply a complete policy payload with the updates you want to make; this call overwrites the existing policy with the new details specified in the payload.
-        param body: This root container defines a seller's return business policy for a specific marketplace and category group. This type is used when creating or updating a return business policy.
+        param body: Container for a return policy request.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

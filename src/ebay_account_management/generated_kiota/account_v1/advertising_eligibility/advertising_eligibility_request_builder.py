@@ -57,6 +57,9 @@ class Advertising_eligibilityRequestBuilder(BaseRequestBuilder):
 
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": Error,
+            "401": Error,
+            "403": Error,
+            "429": Error,
             "500": Error,
         }
         if not self.request_adapter:
