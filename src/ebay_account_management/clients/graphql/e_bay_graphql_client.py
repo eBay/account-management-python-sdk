@@ -40,7 +40,6 @@ from ...generated.graphql_client import (
     RemoveAllFromWatchList,
     RemoveFromWatchList,
     RemoveFromWatchListInput,
-    User,
     UserBiddingActivity,
     UserBiddingActivityInput,
     UserCustomLists,
@@ -194,19 +193,6 @@ class EBayGraphQLClient:
         return await self._run(
             lambda headers: self._client.remove_from_watch_list(
                 input,
-                headers=headers,
-            ),
-            access_token=access_token,
-            request_options=request_options,
-        )
-
-    async def user(
-        self,
-        access_token: Optional[str] = None,
-        request_options: Optional[RequestOptions] = None,
-    ) -> User:
-        return await self._run(
-            lambda headers: self._client.user(
                 headers=headers,
             ),
             access_token=access_token,

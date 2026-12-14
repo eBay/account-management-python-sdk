@@ -33,7 +33,6 @@ from .input_types import (
 from .item_bidding_activity import ItemBiddingActivity
 from .remove_all_from_watch_list import RemoveAllFromWatchList
 from .remove_from_watch_list import RemoveFromWatchList
-from .user import User
 from .user_bidding_activity import UserBiddingActivity
 from .user_custom_lists import UserCustomLists
 from .user_watch_list import UserWatchList
@@ -375,48 +374,6 @@ class EBayGraphQLGeneratedClient(AsyncBaseClient):
         )
         data = self.get_data(response)
         return RemoveFromWatchList.model_validate(data)
-
-    async def user(self, **kwargs: Any) -> User:
-        query = gql("""
-            query User {
-              user {
-                username
-                userIdLastChangedAt
-                userIdChanged
-                userId
-                userCreatedAt
-                registrationMarketPlace
-                newUser
-                individualIdentityProfile {
-                  email
-                  lastName
-                  firstName
-                  middleName
-                  primaryPhone {
-                    dialCode
-                    countryCode
-                    phoneNumber
-                    phoneNumberType
-                  }
-                  profileAddress {
-                    __typename
-                    addressLine1
-                    addressLine2
-                    city
-                    countryCode
-                    postalCode
-                    stateOrProvince
-                  }
-                }
-              }
-            }
-            """)
-        variables: dict[str, object] = {}
-        response = await self.execute(
-            query=query, operation_name="User", variables=variables, **kwargs
-        )
-        data = self.get_data(response)
-        return User.model_validate(data)
 
     async def user_bidding_activity(
         self, input: UserBiddingActivityInput, **kwargs: Any

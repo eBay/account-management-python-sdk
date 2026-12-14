@@ -1,5 +1,15 @@
 # ChangeLog
 
+## 0.3.0 (12/14/2026)
+
+### Breaking changes
+
+- Removed the `user` operation from `EBayGraphQLClient`. It moved to the Other APIs SDK (`ebay-other-apis-python-sdk` 1.1.0) as `OtherApisClient.graphql.user`.
+
+### Changed
+
+- Refreshed the GraphQL schema from the latest definitions. Generated GraphQL types change only in documentation.
+
 ## 0.2.0 (11/26/2026)
 
 ### Breaking changes
