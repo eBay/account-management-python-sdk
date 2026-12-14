@@ -526,13 +526,6 @@ from .remove_from_watch_list import (
     RemoveFromWatchListRemoveFromWatchListRemoveFromWatchListSuccess,
     RemoveFromWatchListRemoveFromWatchListRemoveFromWatchListSuccessRemovedItems,
 )
-from .user import (
-    User,
-    UserUser,
-    UserUserIndividualIdentityProfile,
-    UserUserIndividualIdentityProfilePrimaryPhone,
-    UserUserIndividualIdentityProfileProfileAddress,
-)
 from .user_bidding_activity import (
     UserBiddingActivity,
     UserBiddingActivityUserBiddingActivity,
@@ -1059,7 +1052,6 @@ __all__ = [
     "UpdateSellerRmaPreferenceInput",
     "UpdateShippingBusinessPolicyInput",
     "Upload",
-    "User",
     "UserApiRateLimitsInput",
     "UserBenefitMembershipType",
     "UserBiddingActivity",
@@ -1103,10 +1095,6 @@ __all__ = [
     "UserSavedSearchesInput",
     "UserSavedSellersInput",
     "UserSavedSellersSort",
-    "UserUser",
-    "UserUserIndividualIdentityProfile",
-    "UserUserIndividualIdentityProfilePrimaryPhone",
-    "UserUserIndividualIdentityProfileProfileAddress",
     "UserWatchList",
     "UserWatchListInput",
     "UserWatchListUserWatchList",
