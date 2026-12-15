@@ -113,7 +113,7 @@ class EBayGraphQLClient:
     ) -> AddToWatchList:
         return await self._run(
             lambda headers: self._client.add_to_watch_list(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -128,7 +128,7 @@ class EBayGraphQLClient:
     ) -> CreateOrReplaceUserNote:
         return await self._run(
             lambda headers: self._client.create_or_replace_user_note(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -143,7 +143,7 @@ class EBayGraphQLClient:
     ) -> DeleteUserNote:
         return await self._run(
             lambda headers: self._client.delete_user_note(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -161,10 +161,10 @@ class EBayGraphQLClient:
     ) -> ItemBiddingActivity:
         return await self._run(
             lambda headers: self._client.item_bidding_activity(
-                input,
-                active_bid_history_records_pagination_input,
-                cancelled_bid_history_records_pagination_input,
-                retracted_bid_history_records_pagination_input,
+                input=input,
+                active_bid_history_records_pagination_input=active_bid_history_records_pagination_input,
+                cancelled_bid_history_records_pagination_input=cancelled_bid_history_records_pagination_input,
+                retracted_bid_history_records_pagination_input=retracted_bid_history_records_pagination_input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -192,7 +192,7 @@ class EBayGraphQLClient:
     ) -> RemoveFromWatchList:
         return await self._run(
             lambda headers: self._client.remove_from_watch_list(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -207,7 +207,7 @@ class EBayGraphQLClient:
     ) -> UserBiddingActivity:
         return await self._run(
             lambda headers: self._client.user_bidding_activity(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -222,7 +222,7 @@ class EBayGraphQLClient:
     ) -> UserCustomLists:
         return await self._run(
             lambda headers: self._client.user_custom_lists(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
@@ -237,7 +237,7 @@ class EBayGraphQLClient:
     ) -> UserWatchList:
         return await self._run(
             lambda headers: self._client.user_watch_list(
-                input,
+                input=input,
                 headers=headers,
             ),
             access_token=access_token,
