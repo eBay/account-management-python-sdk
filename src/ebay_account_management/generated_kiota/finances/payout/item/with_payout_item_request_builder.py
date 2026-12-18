@@ -30,18 +30,18 @@ from warnings import warn
 if TYPE_CHECKING:
     from ...models.payout import Payout
 
-class Payout_ItemRequestBuilder(BaseRequestBuilder):
+class WithPayout_ItemRequestBuilder(BaseRequestBuilder):
     """
-    Builds and executes requests for operations under /payout/{payout_-id}
+    Builds and executes requests for operations under /payout/{payout_id}
     """
     def __init__(self,request_adapter: RequestAdapter, path_parameters: Union[str, dict[str, Any]]) -> None:
         """
-        Instantiates a new Payout_ItemRequestBuilder and sets the default values.
+        Instantiates a new WithPayout_ItemRequestBuilder and sets the default values.
         param path_parameters: The raw url or the url-template parameters for the request.
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/payout/{payout_%2Did}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/payout/{payout_id}", path_parameters)
     
     async def get(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[Payout]:
         """
@@ -69,18 +69,18 @@ class Payout_ItemRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def with_url(self,raw_url: str) -> Payout_ItemRequestBuilder:
+    def with_url(self,raw_url: str) -> WithPayout_ItemRequestBuilder:
         """
         Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         param raw_url: The raw URL to use for the request builder.
-        Returns: Payout_ItemRequestBuilder
+        Returns: WithPayout_ItemRequestBuilder
         """
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
-        return Payout_ItemRequestBuilder(self.request_adapter, raw_url)
+        return WithPayout_ItemRequestBuilder(self.request_adapter, raw_url)
     
     @dataclass
-    class Payout_ItemRequestBuilderGetRequestConfiguration(RequestConfiguration[QueryParameters]):
+    class WithPayout_ItemRequestBuilderGetRequestConfiguration(RequestConfiguration[QueryParameters]):
         """
         Configuration for the request such as headers, query parameters, and middleware options.
         """

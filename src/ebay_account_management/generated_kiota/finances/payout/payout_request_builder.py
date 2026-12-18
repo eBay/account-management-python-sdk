@@ -30,7 +30,7 @@ from warnings import warn
 if TYPE_CHECKING:
     from ..models.error import Error
     from ..models.payouts import Payouts
-    from .item.payout_item_request_builder import Payout_ItemRequestBuilder
+    from .item.with_payout_item_request_builder import WithPayout_ItemRequestBuilder
 
 class PayoutRequestBuilder(BaseRequestBuilder):
     """
@@ -45,19 +45,19 @@ class PayoutRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/payout{?filter*,limit*,offset*,sort*}", path_parameters)
     
-    def by_payout_id(self,payout_id: str) -> Payout_ItemRequestBuilder:
+    def by_payout_id(self,payout_id: str) -> WithPayout_ItemRequestBuilder:
         """
         Gets an item from the ebay_account_management.generated_kiota.finances.payout.item collection
-        param payout_id: This path parameter is used to specify the unique identifier of the payout being retrieved. <br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID. 
-        Returns: Payout_ItemRequestBuilder
+        param payout_id: This path parameter is used to specify the unique identifier of the payout being retrieved.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID.
+        Returns: WithPayout_ItemRequestBuilder
         """
         if payout_id is None:
             raise TypeError("payout_id cannot be null.")
-        from .item.payout_item_request_builder import Payout_ItemRequestBuilder
+        from .item.with_payout_item_request_builder import WithPayout_ItemRequestBuilder
 
         url_tpl_params = get_path_parameters(self.path_parameters)
-        url_tpl_params["payout_%2Did"] = payout_id
-        return Payout_ItemRequestBuilder(self.request_adapter, url_tpl_params)
+        url_tpl_params["payout_id"] = payout_id
+        return WithPayout_ItemRequestBuilder(self.request_adapter, url_tpl_params)
     
     async def get(self,request_configuration: Optional[RequestConfiguration[PayoutRequestBuilderGetQueryParameters]] = None) -> Optional[Payouts]:
         """
