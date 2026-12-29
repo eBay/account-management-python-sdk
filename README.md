@@ -9,10 +9,10 @@ Python client for the eBay Sell Account and Finances APIs, including GraphQL ope
 
 ## Installation
 
-From a checkout of this repository:
+Install from [PyPI](https://pypi.org/project/ebay-account-management-python-sdk/):
 
 ```bash
-python -m pip install .
+pip install ebay-account-management-python-sdk
 ```
 
 ## Usage
