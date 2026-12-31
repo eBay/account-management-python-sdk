@@ -34,7 +34,7 @@ class CombinedShippingRule(AdditionalDataHolder, Parsable):
     combined_shipping_rule_id: Optional[str] = None
     # This field specifies the unique name identifying the combined shipping discount profile within the seller’s account. This name is configured by the seller and can have a maximum of XX characters.
     combined_shipping_rule_name: Optional[str] = None
-    # This containter defines the additional monetary charge applied for each extra item when multiple items are shipped together.
+    # This container defines the additional monetary charge applied for each extra item when multiple items are shipped together.
     each_additional_amount: Optional[Amount] = None
     # This container defines the fixed discount amount deducted from the total shipping cost for each additional item.
     each_additional_amount_off_shipping_cost: Optional[Amount] = None

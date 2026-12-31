@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 @dataclass
 class EarningsSummary(AdditionalDataHolder, Parsable):
     """
-    This type defines a summarized view of earnings information derived from one order. It defines fields that provides a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds. 
+    This type defines a summarized view of earnings information derived from one order. It defines fields that provide a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds. 
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

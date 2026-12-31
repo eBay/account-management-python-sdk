@@ -75,7 +75,7 @@ class Transaction(AdditionalDataHolder, Parsable):
     transaction_date: Optional[str] = None
     # Sales tax collected by eBay, applicable only for SALE and REFUND.
     transaction_ebay_collected_tax_amount: Optional[Amount] = None
-    # This field, when combined with the <a href="#response.transactions.transactionType" >transactionType</a> field, provide a unique identifier of the monetary transaction.
+    # This field, when combined with the <a href="#response.transactions.transactionType" >transactionType</a> field, provides a unique identifier of the monetary transaction.
     transaction_id: Optional[str] = None
     # This field applies to shipping label transactions, sales transactions where payout is on hold, and non-sale charge fees.
     transaction_memo: Optional[str] = None

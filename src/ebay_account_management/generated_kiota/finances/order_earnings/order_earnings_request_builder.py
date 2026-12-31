@@ -117,7 +117,7 @@ class Order_earningsRequestBuilder(BaseRequestBuilder):
         # This parameter can be used to specify the number of records to skip before returning results. This parameter is commonly used with the <code>limit</code> parameter to retrieve the next page of results.<br><br><b>Maximum:</b> 10,000<br><b>Default:</b> 0
         offset: Optional[int] = None
 
-        # Sort order for a collection of resources. Available value: orderCreationDate For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField
+        # Sort order for a collection of resources. Available value: orderCreationDate. For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField
         sort: Optional[list[str]] = None
 
     

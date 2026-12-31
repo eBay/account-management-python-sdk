@@ -47,7 +47,7 @@ class Opt_inRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: Program, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[Opt_inPostResponse]:
         """
-        This method opts the seller in to an eBay seller program. Refer to the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-optintoprogram.programtypeenum" target="_blank">ProgramTypeEnum</a> for information about available eBay seller programs.<br><br><span class="tablenote"><b>Note:</b> It can take up to 24-hours for eBay to process your request to opt-in to a Seller Program. Use the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-getoptedinprograms" target="_blank">getOptedInPrograms</a> call to check the status of your request after the processing period has passed.</span>
+        This method opts the seller in to an eBay seller program. Refer to the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-optintoprogram.programtypeenum" target="_blank">ProgramTypeEnum</a> for information about available eBay seller programs.<br><br><span class="tablenote"><b>Note:</b> It can take up to 24 hours for eBay to process your request to opt-in to a Seller Program. Use the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-getoptedinprograms" target="_blank">getOptedInPrograms</a> call to check the status of your request after the processing period has passed.</span>
         param body: Program being opted-in to.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[Opt_inPostResponse]
@@ -73,7 +73,7 @@ class Opt_inRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: Program, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        This method opts the seller in to an eBay seller program. Refer to the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-optintoprogram.programtypeenum" target="_blank">ProgramTypeEnum</a> for information about available eBay seller programs.<br><br><span class="tablenote"><b>Note:</b> It can take up to 24-hours for eBay to process your request to opt-in to a Seller Program. Use the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-getoptedinprograms" target="_blank">getOptedInPrograms</a> call to check the status of your request after the processing period has passed.</span>
+        This method opts the seller in to an eBay seller program. Refer to the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-optintoprogram.programtypeenum" target="_blank">ProgramTypeEnum</a> for information about available eBay seller programs.<br><br><span class="tablenote"><b>Note:</b> It can take up to 24 hours for eBay to process your request to opt-in to a Seller Program. Use the <a href="/develop/api/sell/account_api_v1#sell-account_api_v1-program-getoptedinprograms" target="_blank">getOptedInPrograms</a> call to check the status of your request after the processing period has passed.</span>
         param body: Program being opted-in to.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

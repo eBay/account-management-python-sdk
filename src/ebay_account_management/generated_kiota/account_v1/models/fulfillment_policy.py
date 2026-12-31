@@ -17,6 +17,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
+from warnings import warn
 
 if TYPE_CHECKING:
     from .category_type import CategoryType
@@ -41,7 +42,7 @@ class FulfillmentPolicy(AdditionalDataHolder, Parsable):
     freight_shipping: Optional[bool] = None
     # A unique eBay-assigned ID for the fulfillment policy. This ID is generated when the policy is created.
     fulfillment_policy_id: Optional[str] = None
-    # <span class="tablenote"><b>Note</b>: This field is only applicable for the eBay United Kingdom marketplace (<code>EBAY_GB</code>).</span><br>If returned as <code>true</code>, eBay's Global Shipping Program will be used by the seller to ship items to international locations.<br><br>eBay International Shipping is an account level setting; no field needs to be set in a Fulfillment business policy to enable eBay International Shipping. If a US seller's account is opted in to eBay International Shipping, this shipping option will be enabled automatically for all listings where international shipping is available. A US seller who is opted in to eBay International Shipping can also specify individual international shipping service options for a Fulfillment business policy.
+    # <span class="tablenote"><b>Important:</b> The Global Shipping Program (GSP) has been deprecated since November 30, 2026. This field no longer indicates an active shipping program and should be ignored. GSP was only supported for the eBay United Kingdom marketplace (<code>EBAY_GB</code>). The eBay UK marketplace now uses eBay International Shipping (eIS), which is available for eligible sellers in the US, CA, UK, and DE. eIS does not use or return a boolean field for enablement.</span>
     global_shipping: Optional[bool] = None
     # Specifies the maximum number of business days the seller commits to for preparing and shipping an order after receiving a cleared payment for the order. This time does not include the transit time it takes the shipping carrier to deliver the order. <p>If only local pickup or freight shipping is available for the item, this container may not get returned.</p>
     handling_time: Optional[TimeDuration] = None

@@ -35,7 +35,7 @@ class Charge(AdditionalDataHolder, Parsable):
     case_id: Optional[str] = None
     # This container shows the net amount of the charge, which is the total amount of the charge minus the total amount of fees credited towards this refund as per eBay policy. It is possible for there to be multiple charges from multiple orders with one transfer. The net aggregate amount for all charges found in the <b>charges</b> array can be found in the <b>transferDetail.totalChargeNetAmount</b> container.
     charge_net_amount: Optional[Amount] = None
-    # The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to has an INR inquiry filed against the order.
+    # The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to an INR inquiry filed against the order.
     inquiry_id: Optional[str] = None
     # The unique identifier of the order that is associated with the charge.
     order_id: Optional[str] = None

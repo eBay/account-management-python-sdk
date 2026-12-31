@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 @dataclass
 class OrderEarning(AdditionalDataHolder, Parsable):
     """
-    This type defines the earnings details for a single order. It includes information associated with the order, such as an informatiuon about the buyer, an order summary, and an order earnings summary.
+    This type defines the earnings details for a single order. It includes information associated with the order, such as information about the buyer, an order summary, and an order earnings summary.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
