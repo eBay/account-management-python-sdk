@@ -49,7 +49,7 @@ class GetUserPreferencesResponse(AdditionalDataHolder, Parsable):
     items_awaiting_payment_preferences: Optional[GetItemsAwaitingPaymentPreferencesType] = None
     # This boolean field indicates whether or not the seller is opted into the Global Shipping Program on the eBay marketplace. </br><b>Note</b>: The Global Shipping Program is only available for the eBay UK marketplace.
     offer_global_shipping_program_preference: Optional[bool] = None
-    # This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+    # This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
     out_of_stock_control_preference: Optional[bool] = None
     # This boolean field indicates whether or not the seller specifies an international shipping service to a particular country for a given listing, the specified service will take precedence and be the listing's default international shipping option for buyers in that country, rather than the Global Shipping Program. </br><b>Note</b>: The Global Shipping Program is only available for the eBay UK marketplace.
     override_gsp_service_with_intl_service_preference: Optional[bool] = None

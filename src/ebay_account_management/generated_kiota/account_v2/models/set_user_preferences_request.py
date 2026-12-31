@@ -45,7 +45,7 @@ class SetUserPreferencesRequest(AdditionalDataHolder, Parsable):
     global_shipping_program_listing_preference: Optional[bool] = None
     # This container is included if the seller wishes to change one or more of the items awaiting payment preferences.
     items_awaiting_payment_preferences: Optional[SetItemsAwaitingPaymentPreferencesType] = None
-    # This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+    # This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
     out_of_stock_control_preference: Optional[bool] = None
     # This boolean field is included if the seller wishes to toggle the setting that controls whether or not the buyer is expected to provide a shipping phone number upon checkout. Some shipping carriers require the receiver's phone number.
     purchase_reminder_email_preferences: Optional[bool] = None

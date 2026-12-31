@@ -21,7 +21,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 @dataclass
 class PayoutDetails(AdditionalDataHolder, Parsable):
     """
-    This type provide payout details for a split-payout case. This type is only applicable for split payouts.
+    This type provides payout details for a split-payout case. This type is only applicable for split payouts.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

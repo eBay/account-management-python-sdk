@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 @dataclass
 class SetReturnPolicyResponse(AdditionalDataHolder, Parsable):
     """
-    A complex type that is populated with a response containing a return policies.
+    A complex type that is populated with a response containing return policies.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
@@ -52,7 +52,7 @@ class SetReturnPolicyResponse(AdditionalDataHolder, Parsable):
     refund_method: Optional[RefundMethodEnum] = None
     # <p class="tablenote"><span  style="color: #dd1e31;"><b>Important!</b></span> This field is deprecated, since eBay no longer allows sellers to charge a restocking fee for buyer remorse returns.</p>
     restocking_fee_percentage: Optional[str] = None
-    # This text-based field provides more details on seller-specified return instructions. <br><p class="tablenote"><span  style="color: #dd1e31;"><b>Important!</b></span> This field is no longer supported on many eBay marketplaces. To see if a marketplace and eBay category does support this field, call <a href="/develop/api/sell/metadata_api#sell-metadata_api-marketplace-getreturnpolicies">getReturnPolicies</a> method of the <b>Metadata API</b>. Then you will look for the <b>policyDescriptionEnabled</b> field with a value of <code>true</code> for the eBay category.</span></p><br><b>Max length</b>: 5000 (8000 for DE)
+    # This text-based field provides more details on seller-specified return instructions. <br><p class="tablenote"><span  style="color: #dd1e31;"><b>Important!</b></span> This field is no longer supported on many eBay marketplaces. To see if a marketplace and eBay category do support this field, call <a href="/develop/api/sell/metadata_api#sell-metadata_api-marketplace-getreturnpolicies">getReturnPolicies</a> method of the <b>Metadata API</b>. Then you will look for the <b>policyDescriptionEnabled</b> field with a value of <code>true</code> for the eBay category.</span></p><br><b>Max length</b>: 5000 (8000 for DE)
     return_instructions: Optional[str] = None
     # This field will be returned if the seller is willing and able to offer a replacement item as an alternative to 'Money Back'.
     return_method: Optional[ReturnMethodEnum] = None

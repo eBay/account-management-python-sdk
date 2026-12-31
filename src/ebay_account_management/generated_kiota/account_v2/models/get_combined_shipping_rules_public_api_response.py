@@ -33,13 +33,13 @@ class GetCombinedShippingRulesPublicApiResponse(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # This container will show one or more calculated shipping rules set up for that seller on that ebay marketplace.<br><br><span class="tablenote"><b>Note:</b> This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
+    # This container will show one or more calculated shipping rules set up for that seller on that eBay marketplace.<br><br><span class="tablenote"><b>Note:</b> This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
     calculated_handling_rule: Optional[CalculatedHandlingRuleType] = None
     # This container specifies the type of combined-shipping rule applied, such as flat-rate, weight-based, or cost-based.
     calculated_shipping_rule: Optional[CalculatedShippingRuleType] = None
     # This field is represented by one of the values in the <a href="/develop/api/sell/account_api_v2#sell-account_api_v2-combined_shipping_rules-getcombinedshippingrules.getcombinedshippingrulesresponse.combinedduration" target="_blank">CombinedPaymentPeriodEnum</a>.
     combined_duration: Optional[CombinedPaymentPeriodEnum] = None
-    # This container will show one or more flat shipping rules set up for that seller on that ebay marketplace.
+    # This container will show one or more flat shipping rules set up for that seller on that eBay marketplace.
     flat_shipping_rule: Optional[FlatShippingRuleType] = None
     # This container shows the promotional shipping rule that is currently set up on the seller's account for the eBay marketplace. <br><br>This container will not be returned if no promotional shipping rule is currently set up on the seller's account for the eBay marketplace.
     promotional_shipping_rule: Optional[PromotionalShippingRuleType] = None

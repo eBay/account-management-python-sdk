@@ -47,7 +47,7 @@ class Update_promotional_shipping_ruleRequestBuilder(BaseRequestBuilder):
     async def post(self,body: UpdatePromotionalShippingRuleRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
         """
         This method updates an existing promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.
-        param body: This type is used for updating an existing promotional combined-shipping rules.
+        param body: This type is used for updating an existing promotional combined-shipping rule.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: None
         """
@@ -69,7 +69,7 @@ class Update_promotional_shipping_ruleRequestBuilder(BaseRequestBuilder):
     def to_post_request_information(self,body: UpdatePromotionalShippingRuleRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         This method updates an existing promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.
-        param body: This type is used for updating an existing promotional combined-shipping rules.
+        param body: This type is used for updating an existing promotional combined-shipping rule.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """

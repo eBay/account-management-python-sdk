@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 @dataclass
 class Expense(AdditionalDataHolder, Parsable):
     """
-    This type defines provides the total expenses associated with an order. Expenses represent cost components that reduce the seller's gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.
+    This type provides the total expenses associated with an order. Expenses represent cost components that reduce the seller's gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
@@ -39,7 +39,7 @@ class Expense(AdditionalDataHolder, Parsable):
     marketplace_fees: Optional[list[OrderEarningFee]] = None
     # This container shows the total amount paid by the seller for eBay shipping labels for one or more orders.<br><p><span class="tablenote"><span style="color:#004680"><strong>Note: </strong>Charges and credits for shipping labels purchased with non-eBay payment methods (for example, PayPal) are excluded from the order earnings calculation.</span></p>
     shipping_labels: Optional[Amount] = None
-    # This field shows the total expenses including charges and credits associated for one or more orders based on the order creation time period chosen.
+    # This field shows the total expenses including charges and credits associated with one or more orders based on the order creation time period chosen.
     value: Optional[str] = None
     
     @staticmethod

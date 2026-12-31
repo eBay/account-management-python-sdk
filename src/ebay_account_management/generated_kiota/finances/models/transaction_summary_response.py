@@ -30,17 +30,17 @@ class TransactionSummaryResponse(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Total adjustment amount for given payee within a specified period.
+    # Total adjustment amount for a given payee within a specified period.
     adjustment_amount: Optional[Amount] = None
     # The credit debit sign indicator for adjustment.
     adjustment_booking_entry: Optional[BookingEntryEnum] = None
-    # Total adjustment count for given payee within a specified period.
+    # Total adjustment count for a given payee within a specified period.
     adjustment_count: Optional[int] = None
-    # The total balance transfer amount for given payee within the specified period.
+    # The total balance transfer amount for a given payee within the specified period.
     balance_transfer_amount: Optional[Amount] = None
     # The credit debit sign indicator for the balance transfer.
     balance_transfer_booking_entry: Optional[BookingEntryEnum] = None
-    # The total balance transfer count for given payee within the specified period.
+    # The total balance transfer count for a given payee within the specified period.
     balance_transfer_count: Optional[int] = None
     # This amount is the total dollar value of all the seller's sales and/or credits that match the input criteria.
     credit_amount: Optional[Amount] = None
@@ -54,17 +54,17 @@ class TransactionSummaryResponse(AdditionalDataHolder, Parsable):
     dispute_booking_entry: Optional[BookingEntryEnum] = None
     # This integer value indicates the total number of payment disputes.
     dispute_count: Optional[int] = None
-    # The sum of all <code>LOAN_REPAYMENT</code> transactions (i.e., debit and credit,) that match the input criteria.
+    # The sum of all <code>LOAN_REPAYMENT</code> transactions (i.e., debit and credit) that match the input criteria.
     loan_repayment_amount: Optional[Amount] = None
-    # The enumeration value indicates whether the <code>loanRepaymentAmount</code> is a <code>DEBIT</code> against, or a <code>CREDIT</code> to, the sellers's account.
+    # The enumeration value indicates whether the <code>loanRepaymentAmount</code> is a <code>DEBIT</code> against, or a <code>CREDIT</code> to, the seller's account.
     loan_repayment_booking_entry: Optional[BookingEntryEnum] = None
     # This integer value indicates the total number of <code>LOAN_REPAYMENT</code> transactions.
     loan_repayment_count: Optional[int] = None
-    # The total non-sale charge amount for given payee within a specified period.
+    # The total non-sale charge amount for a given payee within a specified period.
     non_sale_charge_amount: Optional[Amount] = None
     # The credit/debit sign indicator for the non-sale charge.
     non_sale_charge_booking_entry: Optional[BookingEntryEnum] = None
-    # The total non-sale charge count for given payee within a specified period.
+    # The total non-sale charge count for a given payee within a specified period.
     non_sale_charge_count: Optional[int] = None
     # This amount is the total dollar value of order sales where the associated funds are on hold.
     on_hold_amount: Optional[Amount] = None
